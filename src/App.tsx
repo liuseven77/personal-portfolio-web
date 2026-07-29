@@ -1,4 +1,5 @@
 import './index.css';
+import { ErrorBoundary } from './components/effects/ErrorBoundary';
 import { Nav } from './components/layout/Nav';
 import { Hero } from './components/sections/Hero';
 import { About } from './components/sections/About';
@@ -12,20 +13,22 @@ import { MouseGlow } from './components/effects/MouseGlow';
 
 function App() {
   return (
-    <div id="top" className="min-h-screen bg-bg-primary font-body text-text-primary">
-      <MouseGlow />
-      <Nav />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Contact />
-      </main>
-      <Footer />
-      <BackToTop />
-    </div>
+    <ErrorBoundary>
+      <div id="top" className="min-h-screen bg-bg-primary font-body text-text-primary">
+        <MouseGlow />
+        <Nav />
+        <main>
+          <Hero />
+          <About />
+          <Skills />
+          <Projects />
+          <Experience />
+          <Contact />
+        </main>
+        <Footer />
+        <BackToTop />
+      </div>
+    </ErrorBoundary>
   );
 }
 

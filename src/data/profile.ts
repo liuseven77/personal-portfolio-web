@@ -27,11 +27,11 @@ export const profile: Profile = {
     '工作之外，我探索创意编程、3D 图形与生成艺术，也活跃于开源社区。这个网站本身就是我技术栈与审美的一次实践。',
   ],
   interests: ['开源', '前端性能', '创意编程', '3D 图形', '生成艺术', '摄影'],
-  resumeUrl: '/resume.pdf',
+  // resumeUrl: '/resume.pdf', // 准备好简历后取消注释
   socials: {
-    github: 'https://github.com/yourname',
-    linkedin: 'https://linkedin.com/in/yourname',
-    twitter: 'https://twitter.com/yourname',
+    github: 'https://github.com/',
+    linkedin: 'https://linkedin.com/in/',
+    twitter: 'https://twitter.com/',
     email: 'hello@example.com',
   },
 };

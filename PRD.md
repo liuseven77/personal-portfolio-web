@@ -332,24 +332,26 @@ index.html (单页应用)
 
 ## 七、技术栈建议
 
-### 7.1 推荐方案
+### 7.1 实际方案
 
 | 层级 | 技术 | 理由 |
 | --- | --- | --- |
-| **框架** | Next.js (App Router) | SEO、静态生成、生态丰富 |
-| **样式** | Tailwind CSS | 快速开发、设计 token 可映射为 Tailwind config |
+| **框架** | Vite + React 19 | 轻量 SPA、HMR 极快、交互丰富场景更自然 |
+| **样式** | Tailwind CSS 4 | 快速开发、设计 token 映射为 CSS 变量 + @theme |
 | **动画** | Framer Motion | 声明式动画、滚动触发、手势支持 |
 | **粒子** | tsParticles | 轻量、配置灵活、React 官方绑定 |
 | **3D** | React Three Fiber + Drei | 声明式 Three.js、React 生态友好 |
-| **Lottie** | lottie-react | 轻量、API 简洁 |
+| **Lottie** | （已移除，改用纯 CSS / Framer Motion 替代） | 减少依赖体积 |
 | **表单** | React Hook Form + Web3Forms | 校验 + 无后端表单提交 |
 | **部署** | Vercel | 免费、自动 CI/CD、全球 CDN |
-| **字体** | Google Fonts (next/font) | 自动优化加载 |
+| **字体** | Google Fonts (link 预连接) | 稳定可靠 |
+
+> **选型说明**: 最初 PRD 推荐 Next.js，但实际开发中发现本项目的交互密集（3D、粒子、全局鼠标光晕、大量滚动动画），SPA 模式体验更流畅，且个人作品集对 SSR/SEO 的硬需求低于内容站。SEO 通过 index.html 的 meta 标签 + og 标签实现基本覆盖。
 
 ### 7.2 备选方案
 
+- **Next.js** — 如需 SSR/SSG 或博客功能可迁移
 - **Astro** — 如果更注重性能和内容，交互相对简单
-- **Vite + React** — 如果不需要 SSR/SSG
 
 ---
 
@@ -376,7 +378,7 @@ index.html (单页应用)
 
 ### Phase 1: 骨架搭建 (Foundation)
 
-- 初始化 Next.js + Tailwind + Framer Motion 项目
+- 初始化 Vite + React + Tailwind + Framer Motion 项目
 - 配置设计 token（颜色/字体/间距/圆角到 tailwind.config）
 - 搭建页面骨架: Nav + 各 Section 占位 + Footer
 - 实现暗色主题全局样式
@@ -632,21 +634,18 @@ export const experiences: Experience[] = [
 TypeScript 数据文件
         │
         ▼
-  Next.js 页面组件
+  React 组件
   import { projects } from '@/data/projects'
         │
         ▼
-  构建时静态生成 (SSG)
-        │
-        ▼
-  纯静态 HTML → 零运行时延迟
+  Vite 构建 → 纯静态 dist/
 ```
 
 ### 11.5 更新流程
 
 1. 编辑 `src/data/*.ts` 中的数据
 2. `git commit` + `git push`
-3. Vercel 自动触发构建和部署
+3. Vercel 自动触发 `vite build` 和部署
 4. 约 30 秒后新内容上线
 
 **后期可选升级**: 如果未来需要可视化编辑，可以从 TypeScript 文件迁移到 MDX 或接入 Decap CMS，数据结构保持不变，迁移成本低。

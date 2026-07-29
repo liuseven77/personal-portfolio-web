@@ -1,4 +1,0 @@
-allowBuilds:
-  '@tsparticles/engine': set this to true or false
-onlyBuiltDependencies:
-  - '@tsparticles/engine'

@@ -12,17 +12,17 @@
 
 | 层级 | 技术 | 版本 | 理由 |
 |------|------|------|------|
-| **框架** | Next.js (App Router) | 15.x | SSG、SEO、生态、文件路由 |
-| **语言** | TypeScript | 5.x | 全量类型安全 |
+| **框架** | Vite + React | 19.x | SPA、HMR 极快、交互密集场景更优 |
+| **语言** | TypeScript | 5.8.x | 全量类型安全 |
 | **样式** | Tailwind CSS | 4.x | 原子化、design token 映射 |
 | **动画** | Framer Motion | 11.x | 声明式、滚动触发、手势 |
 | **粒子** | tsParticles | 3.x | 轻量、React 绑定、可配置 |
 | **3D** | React Three Fiber + Drei | 9.x | 声明式 Three.js、React 生态 |
-| **Lottie** | lottie-react | 2.x | 轻量、API 简洁 |
+| **Lottie** | （已移除） | — | 用纯 CSS / Framer Motion 替代 |
 | **表单** | React Hook Form | 7.x | 高性能、校验简单 |
 | **表单提交** | Web3Forms | — | 免费、无后端、一行接入 |
 | **图标** | Lucide React | 最新 | 轻量、Tree-shaking、一致性 |
-| **字体** | next/font (Google Fonts) | 内置 | 自动子集化、无 FOUT |
+| **字体** | Google Fonts (link preconnect) | — | 稳定可靠的字体加载 |
 | **部署** | Vercel | — | 免费、自动 CI/CD |
 | **包管理** | pnpm | 最新 | 快、磁盘节省 |
 
@@ -30,17 +30,15 @@
 
 ```json
 {
-  "next": "^15",
   "react": "^19",
-  "typescript": "^5",
+  "typescript": "~5.8",
   "tailwindcss": "^4",
-  "framer-motion": "^11",
-  "@tsparticles/react": "^3",
-  "@tsparticles/slim": "^3",
+  "framer-motion": "^12",
+  "@tsparticles/react": "^4",
+  "@tsparticles/slim": "^4",
   "@react-three/fiber": "^9",
-  "@react-three/drei": "^9",
-  "three": "^0.170",
-  "lottie-react": "^2",
+  "@react-three/drei": "^10",
+  "three": "^0.185",
   "react-hook-form": "^7",
   "lucide-react": "latest"
 }
@@ -65,18 +63,15 @@ personal-portfolio/
 ├── public/
 │   ├── avatar.jpg
 │   ├── og-image.png
-│   ├── favicon.ico
+│   ├── favicon.svg
 │   ├── projects/            # 项目截图
 │   │   └── project-a.jpg
-│   └── lottie/              # Lottie JSON 文件
-│       ├── about.json
-│       └── contact.json
+│   └── resume.pdf           # (可选)
 │
 ├── src/
-│   ├── app/
-│   │   ├── layout.tsx       # 根布局 (字体加载、metadata、全局 Providers)
-│   │   ├── page.tsx         # 首页 (组合所有 Section)
-│   │   └── globals.css      # Tailwind + CSS 变量
+│   ├── App.tsx              # 应用根组件
+│   ├── main.tsx             # Vite 渲染入口
+│   ├── index.css            # Tailwind + CSS 变量
 │   │
 │   ├── components/
 │   │   ├── layout/
@@ -93,23 +88,22 @@ personal-portfolio/
 │   │   │   └── Contact.tsx      # 联系方式 (表单)
 │   │   │
 │   │   ├── ui/
-│   │   │   ├── Button.tsx
-│   │   │   ├── Tag.tsx
+│   │   │   ├── BackToTop.tsx
+│   │   │   ├── BrandIcon.tsx
 │   │   │   ├── ProjectCard.tsx
 │   │   │   ├── SkillCard.tsx
-│   │   │   ├── TimelineItem.tsx
 │   │   │   ├── SocialLinks.tsx
-│   │   │   └── BackToTop.tsx
+│   │   │   ├── Tag.tsx
+│   │   │   └── TimelineItem.tsx
 │   │   │
-│   │   ├── effects/
-│   │   │   ├── ParticleBackground.tsx  # tsParticles 封装
-│   │   │   ├── Scene3D.tsx             # R3F 3D 场景
-│   │   │   ├── Typewriter.tsx          # 打字机效果
-│   │   │   ├── MouseGlow.tsx           # 鼠标光晕跟随
-│   │   │   └── ScrollReveal.tsx        # 滚动入场动画
-│   │   │
-│   │   └── providers/
-│   │       └── Providers.tsx       # 全局 Provider (主题等)
+│   │   └── effects/
+│   │       ├── ErrorBoundary.tsx     # 错误捕获
+│   │       ├── MouseGlow.tsx         # 鼠标光晕
+│   │       ├── ParticleBackground.tsx
+│   │       ├── Scene3D.tsx
+│   │       ├── Scene3DCanvas.tsx
+│   │       ├── ScrollReveal.tsx
+│   │       └── Typewriter.tsx
 │   │
 │   ├── data/
 │   │   ├── site.ts
@@ -118,25 +112,17 @@ personal-portfolio/
 │   │   ├── projects.ts
 │   │   └── experience.ts
 │   │
-│   ├── hooks/
-│   │   ├── useScrollSpy.ts        # 导航高亮
-│   │   ├── useMediaQuery.ts       # 响应式断点
-│   │   ├── useReducedMotion.ts    # 无障碍
-│   │   └── useMousePosition.ts    # 鼠标位置追踪
-│   │
-│   ├── lib/
-│   │   ├── constants.ts           # 设计 token 常量
-│   │   ├── utils.ts               # 工具函数
-│   │   └── types.ts               # 共享类型 (从 data 导入的重导出)
-│   │
-│   └── styles/
-│       └── (由 Tailwind 覆盖，此目录为空或放额外全局样式)
+│   └── hooks/
+│       ├── useScrollSpy.ts
+│       ├── useMediaQuery.ts
+│       └── useReducedMotion.ts
 │
-├── tailwind.config.ts
-├── next.config.ts
+├── index.html              # SPA 入口 + meta / OG 标签
+├── vite.config.ts
 ├── tsconfig.json
-├── package.json
-└── .env.local                    # Web3Forms API key 等
+├── tsconfig.app.json
+├── tsconfig.node.json
+└── package.json
 ```
 
 ---
@@ -190,7 +176,7 @@ src/data/*.ts (纯数据，只读)
         │
         │  import { profile } from '@/data/profile'
         ▼
-  页面组件 (page.tsx)
+  App.tsx (根组件)
         │
         │  props 下发
         ▼
@@ -430,32 +416,21 @@ export function ScrollReveal({ children, stagger = 0.1 }: Props) {
 
 ## 六、字体加载方案
 
-```tsx
-// src/app/layout.tsx - next/font 自动优化
-import { Space_Grotesk, Inter, Noto_Sans_SC, JetBrains_Mono } from 'next/font/google';
+```html
+<!-- index.html 中预连接 + 加载 -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
+  rel="stylesheet"
+/>
+```
 
-const heading = Space_Grotesk({
-  subsets: ['latin'],
-  variable: '--font-heading',
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
-
-const body = Inter({
-  subsets: ['latin'],
-  variable: '--font-body',
-  weight: ['400', '500', '600'],
-  display: 'swap',
-});
-
-const mono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-  weight: ['400', '500'],
-  display: 'swap',
-});
-
-// 中文字体按需加载（Noto Sans SC 较大，next/font 自动子集化）
+```css
+/* CSS 变量引用 */
+--font-heading: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+--font-body: 'Inter', 'Noto Sans SC', sans-serif;
+--font-mono: 'JetBrains Mono', monospace;
 ```
 
 ---
@@ -479,35 +454,33 @@ xl:  '1280px'  // 桌面
 
 | 策略 | 实现 |
 |------|------|
-| **静态生成** | Next.js SSG，构建时生成全站 HTML |
-| **图片优化** | next/image 自动 WebP、懒加载、模糊占位 |
-| **字体优化** | next/font 自动子集化、swap 防阻塞 |
+| **快速首屏** | Vite 原生 ESM、Tree-shaking、最小化初始包 |
+| **图片优化** | `loading="lazy"` + 图片加载失败回退 |
+| **字体优化** | preconnect + display=swap 防阻塞 |
 | **粒子降级** | 移动端粒子数量减半 |
 | **3D 降级** | 移动端不渲染 Canvas，用静态图替代 |
 | **动画降级** | prefers-reduced-motion 时关闭所有非必要动画 |
 | **Lottie 懒加载** | lottie-react 仅在进入视口时加载 |
-| **代码分割** | Next.js 自动按路由/组件分割 |
+| **代码分割** | Vite 自动按路由/组件分割 + React.lazy |
 | **CSS 优化** | Tailwind 自动 Purge 未使用样式 |
 
 ---
 
 ## 九、SEO 策略
 
-```tsx
-// src/app/layout.tsx
-export const metadata: Metadata = {
-  title: { default: 'MoYing — Full-Stack Developer', template: '%s | MoYing' },
-  description: '个人作品集 — 展示项目、技能与经历',
-  keywords: ['前端开发', 'Full-Stack', 'React', 'Next.js'],
-  openGraph: { type: 'website', images: '/og-image.png' },
-  twitter: { card: 'summary_large_image' },
-  robots: 'index, follow',
-};
-
-// 页面内: 语义化 HTML (<header>, <nav>, <main>, <section>, <article>, <footer>)
-// 图片: alt 属性
-// 链接: 有意义的 aria-label
+```html
+<!-- index.html 中的 meta / OG 标签 -->
+<meta name="description" content="..." />
+<meta name="keywords" content="..." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="..." />
+<meta property="og:description" content="..." />
+<meta property="og:image" content="/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
 ```
+
+> SPA 的 SEO 能力有限但个人作品集场景可接受，搜索引擎已能渲染 JS。
+> 后续如需更强 SEO 可迁移至 Next.js（组件结构兼容）。
 
 ---
 
@@ -517,7 +490,7 @@ export const metadata: Metadata = {
 // Web3Forms: 免费、无后端、无需暴露邮箱
 // https://web3forms.com/
 
-const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
 
 async function handleSubmit(data: FormData) {
   await fetch('https://api.web3forms.com/submit', {
@@ -531,7 +504,7 @@ async function handleSubmit(data: FormData) {
 }
 
 // 前端校验: React Hook Form + zod (可选)
-// 环境变量: .env.local (不提交到 Git)
+// 环境变量: .env.local (VITE_WEB3FORMS_KEY=xxx，不提交到 Git)
 ```
 
 ---
@@ -542,12 +515,11 @@ async function handleSubmit(data: FormData) {
 
 ```bash
 # 1. 推送代码到 GitHub
-git push origin main
+git push origin master
 
-# 2. Vercel 自动检测 Next.js 项目
-# 3. 构建命令: next build
-# 4. 输出目录: .next
-# 5. 自动配置域名 + SSL
+# 2. Vercel 自动检测 Vite 项目
+# 3. 构建命令: vite build (输出 dist/)
+# 4. 自动配置域名 + SSL
 ```
 
 ### 自定义域名 (可选)
@@ -560,5 +532,5 @@ DNS: CNAME → cname.vercel-dns.com
 ### 环境变量 (Vercel Dashboard)
 
 ```
-NEXT_PUBLIC_WEB3FORMS_KEY=xxx
+VITE_WEB3FORMS_KEY=xxx
 ```

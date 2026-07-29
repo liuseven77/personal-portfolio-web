@@ -82,16 +82,18 @@ export function Nav() {
               </li>
             );
           })}
-          <li className="ml-3">
-            <a
-              href={profile.resumeUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-md border border-accent/50 px-4 py-2 text-sm font-medium text-accent transition-all duration-200 hover:bg-accent hover:text-bg-primary"
-            >
-              Resume
-            </a>
-          </li>
+          {profile.resumeUrl && (
+            <li className="ml-3">
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-md border border-accent/50 px-4 py-2 text-sm font-medium text-accent transition-all duration-200 hover:bg-accent hover:text-bg-primary"
+              >
+                Resume
+              </a>
+            </li>
+          )}
         </ul>
 
         {/* 移动端汉堡按钮 */}
@@ -134,21 +136,23 @@ export function Nav() {
               </a>
             </li>
           ))}
-          <li
-            style={{ transitionDelay: menuOpen ? `${siteConfig.nav.length * 50}ms` : '0ms' }}
-            className={`mt-4 transition-all duration-300 ${
-              menuOpen ? 'translate-x-0 opacity-100' : 'translate-x-6 opacity-0'
-            }`}
-          >
-            <a
-              href={profile.resumeUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="block rounded-lg border border-accent px-4 py-4 text-center font-heading text-xl font-semibold text-accent"
+          {profile.resumeUrl && (
+            <li
+              style={{ transitionDelay: menuOpen ? `${siteConfig.nav.length * 50}ms` : '0ms' }}
+              className={`mt-4 transition-all duration-300 ${
+                menuOpen ? 'translate-x-0 opacity-100' : 'translate-x-6 opacity-0'
+              }`}
             >
-              Resume
-            </a>
-          </li>
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="block rounded-lg border border-accent px-4 py-4 text-center font-heading text-xl font-semibold text-accent"
+              >
+                Resume
+              </a>
+            </li>
+          )}
         </ul>
       </div>
     </header>

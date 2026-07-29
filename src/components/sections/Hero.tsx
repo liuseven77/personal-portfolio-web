@@ -3,6 +3,7 @@ import { profile } from '../../data/profile';
 import { Typewriter } from '../effects/Typewriter';
 import { ParticleBackground } from '../effects/ParticleBackground';
 import { Scene3D } from '../effects/Scene3D';
+import { ErrorBoundary } from '../effects/ErrorBoundary';
 
 export function Hero() {
   const scrollTo = (selector: string) => {
@@ -13,7 +14,9 @@ export function Hero() {
     <section className="relative flex min-h-screen items-center overflow-hidden">
       {/* 特效背景：粒子 + 3D（移动端自动降级） */}
       <ParticleBackground />
-      <Scene3D />
+      <ErrorBoundary>
+        <Scene3D />
+      </ErrorBoundary>
 
       {/* 渐变光晕 + 网格纹理 */}
       <div className="pointer-events-none absolute inset-0" data-hero-bg>
